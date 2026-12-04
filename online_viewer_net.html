@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ishu ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffdde1 100%);
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .bg-heart {
+      position: fixed;
+      bottom: -50px;
+      font-size: 24px;
+      opacity: 0.5;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 40px 32px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 75, 110, 0.22);
+      transition: transform 0.3s ease;
+    }
+
+    .emoji-header {
+      font-size: 56px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #e84368;
+      font-size: 2.3rem;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .apology-text {
+      color: #555;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .apology-text strong {
+      color: #e84368;
+    }
+
+    .question {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.7rem;
+      color: #c92a54;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      min-height: 54px;
+    }
+
+    button {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 14px 34px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4b6e, #ff758c);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 75, 110, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 25px rgba(255, 75, 110, 0.55);
+    }
+
+    #noBtn {
+      background: #f1f2f6;
+      color: #57606f;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      z-index: 10;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success-msg {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.9rem;
+      color: #e84368;
+      margin: 16px 0;
+      line-height: 1.4;
+    }
+
+    .sub-success {
+      color: #666;
+      font-size: 1.05rem;
+      margin-top: 10px;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 99;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="apologyCard">
+    <div class="emoji-header">🥺💐</div>
+    <h1>I'm Really Sorry, Ishu</h1>
+    <p class="apology-text">
+      I, <strong>Yuvraj Sangwani</strong>, apologise for being stupid and bad sometimes,
+      but I will definitely be better and I love you, <strong>Ishu</strong>.
+    </p>
+    <div class="question">Would you forgive me?</div>
+    <div class="btn-group">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 😤</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="successCard">
+    <div class="emoji-header">🥰💖🎉</div>
+    <div class="success-msg">
+      I love you Ishu and I will not be silly from next time jaanu ❤️
+    </div>
+    <p class="sub-success">Thank you for forgiving me! — Yours always, Yuvraj</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const apologyCard = document.getElementById('apologyCard');
+    const successCard = document.getElementById('successCard');
+
+    const teasingTexts = [
+      "Nice try! 😜",
+      "Too slow! 🏃‍♂️",
+      "Are you sure? 🥺",
+      "Nope, click Yes! ❤️",
+      "Can't catch me! 💨",
+      "Please jaanu? 🙏"
+    ];
+    let teaseIndex = 0;
+
+    function moveNoButton() {
+      const padding = 20;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+
+      noBtn.textContent = teasingTexts[teaseIndex % teasingTexts.length];
+      teaseIndex++;
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      apologyCard.classList.add('hidden');
+      noBtn.classList.add('hidden');
+      successCard.classList.remove('hidden');
+      launchConfetti();
+    });
+
+    function createBgHearts() {
+      const hearts = ['❤️', '💖', '💕', '🌸', '💗'];
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('bg-heart');
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        heart.style.fontSize = (Math.random() * 16 + 16) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+      }, 450);
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff4b6e', '#ff9a9e', '#ffd166', '#06d6a0', '#118ab2', '#ffffff'];
+      for (let i = 0; i < 80; i++) {
+        const conf = document.createElement('div');
+        conf.classList.add('confetti');
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        conf.style.animationDelay = (Math.random() * 0.5) + 's';
+        conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 4500);
+      }
+    }
+
+    createBgHearts();
+  </script>
+</body>
+</html>
